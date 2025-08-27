@@ -1,0 +1,97 @@
+:root{
+  --bg1:#0f0b2d;
+  --bg2:#14122b;
+  --panel:#151426;
+  --accent1:#7e3af2;
+  --accent2:#f8620b;
+  --text:#e6eef8;
+  --muted:#9aa7c7;
+  --border: rgba(255,255,255,.06);
+  --card: linear-gradient(180deg,#111224,#0f1120);
+  --shadow: 0 12px 30px rgba(81, 12, 242, 0.45);
+}
+
+/* reset */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:var(--text);background: radial-gradient(800px 500px at 10% 10%, rgba(124,58,237,.12), transparent), linear-gradient(180deg,var(--bg1),var(--bg2));}
+
+/* layout */
+.app-shell{display:flex;height:100vh;gap:20px}
+.sidebar{width:260px;padding:22px;background:linear-gradient(180deg,#170a35,#0f0720);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:44px;height:44px;border-radius:10px;background:conic-gradient(from 120deg,var(--accent1),var(--accent2));box-shadow:0 10px 24px rgba(124,58,237,.25)}
+.brand h2{margin:0;font-size:1.05rem}
+.nav{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.nav button{background:transparent;color:var(--text);border:1px solid transparent;padding:10px;border-radius:10px;text-align:left;cursor:pointer;font-weight:700}
+.nav button:hover{background:rgba(245, 6, 6, 0.03);border-color:var(--border)}
+.nav button.active{background:linear-gradient(135deg, rgba(251, 91, 11, 0.14), rgba(192,38,211,.12));border-color:rgba(239, 37, 6, 0.35).35}
+
+/* main area */
+.main{flex:1;display:flex;flex-direction:column;padding:20px;gap:18px;overflow:auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:linear-gradient(135deg, rgba(255,255,255,.02), rgba(255,255,255,.01));border-radius:12px;border:1px solid var(--border)}
+.search{flex:1;max-width:640px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--text)}
+
+/* cards & grid */
+.grid{display:grid;gap:14px}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+
+/* small helpers */
+.kicker{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.h1{font-size:20px;margin:0}
+.value-lg{font-size:28px;font-weight:800;color:var(--accent1)}
+.table{width:100%;border-collapse:collapse}
+.table th{color:var(--muted);text-align:left;padding:10px;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.table td{padding:10px;border-bottom:1px solid var(--border);font-size:14px}
+
+/* form */
+.form-row{display:flex;gap:10px}
+.input, textarea, select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--text)}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal{width:min(900px,96vw);background:linear-gradient(180deg,#121229,#0f1120);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.modal .modal-head{background:linear-gradient(90deg,#4f46e5,#9333ea);padding:12px 14px;color:white;display:flex;justify-content:space-between;align-items:center}
+.modal .modal-body{padding:14px}
+
+/* tags */
+.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:13px}
+
+/* responsive */
+@media (max-width:900px){ .grid.cols-3{grid-template-columns:1fr} .sidebar{display:none} .app-shell{padding:12px} }
+
+/* buttons */
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,.25);
+}
+
+/* Botón Editar */
+.btn-edit {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #c50606;
+  border: 1px solid #1d4ed8;
+}
+.btn-edit:hover {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+  transform: scale(1.05);
+}
+
+/* Botón Eliminar */
+.btn-delete {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #c54007;
+  border: 1px solid #b91c1c;
+}
+.btn-delete:hover {
+  background: linear-gradient(135deg, #991b1b, #b91c1c);
+  transform: scale(1.05);
+}
